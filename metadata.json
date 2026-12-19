@@ -1,0 +1,6 @@
+{
+  "name": "CommuteFlex",
+  "description": "Original anime-inspired smart ride pooling and social commuting platform with route matching, FareLock protection, Flex Wallet, BatterySafe, and Milo multilingual assistant.",
+  "requestFramePermissions": ["microphone", "camera", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

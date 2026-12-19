@@ -1,0 +1,35 @@
+{
+  "collections": [
+    "users",
+    "drivers",
+    "vehicles",
+    "rides",
+    "ride_requests",
+    "bookings",
+    "payments",
+    "wallet_transactions",
+    "reward_accounts",
+    "reward_transactions",
+    "recurring_rides",
+    "emergency_contacts",
+    "emergency_alerts",
+    "notifications",
+    "student_verifications",
+    "coupons",
+    "disputes"
+  ],
+  "recommendedIndexes": [
+    { "collection": "rides", "fields": ["travelDate ASC", "departureTime ASC", "availableSeats DESC"] },
+    { "collection": "bookings", "fields": ["passengerId ASC", "status ASC", "createdAt DESC"] },
+    { "collection": "payments", "fields": ["userId ASC", "createdAt DESC"] },
+    { "collection": "wallet_transactions", "fields": ["idempotencyKey ASC"] },
+    { "collection": "notifications", "fields": ["userId ASC", "read ASC", "createdAt DESC"] },
+    { "collection": "disputes", "fields": ["status ASC", "createdAt DESC"] }
+  ],
+  "securityPrinciples": [
+    "Users can only read/write their own profile, emergency_contacts, wallet_transactions, and reward_accounts.",
+    "Driver verification status, FareLock settlement totals, payment verification, and reward grants must be written server-side only.",
+    "Admin routes require role == 'admin' or server-side ADMIN_API_KEY verification.",
+    "UPI PINs, CVVs, and raw card credentials are strictly prohibited from storage."
+  ]
+}

@@ -1,0 +1,111 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --cf-bg: #f9f6fb;
+  --cf-surface: #ffffff;
+  --cf-surface-muted: #f2ecf7;
+  --cf-border: #e5dbe9;
+  --cf-text: #221a2d;
+  --cf-text-muted: #615570;
+  --cf-accent: #c93c74;
+  --cf-accent-hover: #ab2d60;
+  --cf-accent-soft: #fce8f0;
+  --cf-accent-fg: #ffffff;
+  --cf-secondary: #6a52b5;
+}
+
+html {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--cf-bg);
+  color: var(--cf-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--cf-bg);
+  color: var(--cf-text);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.font-data {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-surface {
+  background-color: var(--cf-surface);
+  border: 1px solid var(--cf-border);
+  color: var(--cf-text);
+}
+
+.cf-surface-muted {
+  background-color: var(--cf-surface-muted);
+  color: var(--cf-text);
+}
+
+.cf-btn-primary {
+  background-color: var(--cf-accent);
+  color: var(--cf-accent-fg);
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1), transform 120ms ease;
+}
+
+.cf-btn-primary:hover {
+  background-color: var(--cf-accent-hover);
+}
+
+.cf-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.cf-btn-soft {
+  background-color: var(--cf-accent-soft);
+  color: var(--cf-accent);
+  transition: opacity 150ms ease, transform 120ms ease;
+}
+
+.cf-btn-soft:hover {
+  opacity: 0.9;
+}
+
+.cf-text-muted {
+  color: var(--cf-text-muted);
+}
+
+.cf-accent-text {
+  color: var(--cf-accent);
+}
+
+.cf-border {
+  border-color: var(--cf-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+@keyframes miloFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.milo-gentle-float {
+  animation: miloFloat 3.6s ease-in-out infinite;
+}
